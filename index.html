@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TechPulse Pro | Portal Global de Notícias & Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #07090e;
+      --bg-surface: #0e121b;
+      --bg-card: rgba(20, 26, 38, 0.75);
+      --bg-card-hover: rgba(28, 37, 54, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: #38bdf8;
+      --text-title: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #8292a8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --gradient-brand: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #8b5cf6 100%);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.6);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-hover: #ffffff;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-focus: #0284c7;
+      --text-title: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Blindagem contra rolagem lateral (Horizontal Scroll Fix Mobile) */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container Expansivo */
+    .container-expansive {
+      width: 94%;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    /* Top Ticker Bar (Plantão Interativo) */
+    .top-ticker {
+      background: rgba(14, 18, 27, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      padding: 0.55rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      width: 100%;
+    }
+
+    .ticker-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-badge {
+      background: var(--accent-rose);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      animation: pulseAlert 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(0.98); }
+    }
+
+    .ticker-headline {
+      color: var(--text-title);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-stocks {
+      display: flex;
+      gap: 1.2rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .stock-up { color: var(--accent-emerald); }
+    .stock-down { color: var(--accent-rose); }
+
+    /* Header de Navegação */
+    header.main-header {
+      background: rgba(14, 18, 27, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 36px;
+      z-index: 110;
+      width: 100%;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-title);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-logo span {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 580px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 0.6rem 1.2rem 0.6rem 2.6rem;
+      color: var(--text-title);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--border-focus);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .search-box .icon-search {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 16px;
+      height: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .btn-action {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-title);
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-cyan);
+    }
+
+    .favorites-counter {
+      background: var(--accent-cyan);
+      color: #07090e;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* Barra de Categorias */
+    .category-bar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 0.65rem 0;
+      width: 100%;
+    }
+
+    .category-list {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .category-list::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.4rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-pill:hover {
+      color: var(--text-title);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .cat-pill.active {
+      color: #fff;
+      background: var(--gradient-brand);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Pill especial para o Blog */
+    .cat-pill-blog {
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .cat-pill-blog.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Views */
+    #homeView { display: block; }
+    #articlePageView { display: none; }
+
+    /* Bento Grid Hero Section */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 1.5rem;
+      margin: 1.8rem auto;
+      width: 100%;
+    }
+
+    .card-clickable {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-clickable:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-clickable:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .main-bento-card .card-media { height: 420px; }
+    .secondary-bento-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+    .secondary-bento-card .card-media { height: 200px; }
+
+    .media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 14, 0) 35%, rgba(7, 9, 14, 0.88) 100%);
+    }
+
+    .card-content-box {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+    }
+
+    .tag-ai { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .tag-hardware { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .tag-sec { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .tag-dev { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-blog { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .read-time { font-size: 0.8rem; color: var(--text-muted); }
+
+    .card-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--text-title);
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+
+    .main-bento-card .card-headline { font-size: 2rem; }
+    .secondary-bento-card .card-headline { font-size: 1.3rem; }
+
+    .card-snippet {
+      color: var(--text-body);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 1.3rem;
+      flex: 1;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.9rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .btn-bookmark-action {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .btn-bookmark-action:hover, .btn-bookmark-action.bookmarked {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Layout Dividido: Feed + Sidebar */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 2.8fr 1.2fr;
+      gap: 2rem;
+      margin: 2.5rem auto;
+      width: 100%;
+    }
+
+    .feed-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .feed-section-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-title);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .article-card .card-media { height: 210px; }
+    .article-card .card-headline { font-size: 1.2rem; margin-bottom: 0.6rem; }
+
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(10px);
+      width: 100%;
+    }
+
+    .widget-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-title);
+      margin-bottom: 1.1rem;
+    }
+
+    .trending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .trending-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .trending-item:hover { background: rgba(255, 255, 255, 0.04); }
+
+    .trending-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      opacity: 0.8;
+      width: 26px;
+      flex-shrink: 0;
+    }
+
+    .trending-content h4 {
+      font-size: 0.92rem;
+      color: var(--text-title);
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+
+    .trending-content span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Enquete */
+    .poll-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.65rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poll-option:hover { border-color: var(--accent-cyan); }
+
+    .poll-progress {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: rgba(56, 189, 248, 0.18);
+      width: 0%;
+      transition: width 0.6s ease;
+      z-index: 1;
+    }
+
+    .poll-flex {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-title);
+    }
+
+    /* Newsletter Expansiva */
+    .newsletter-banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(2, 132, 199, 0.3) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 3.5rem auto;
+      backdrop-filter: blur(12px);
+      width: 100%;
+    }
+
+    .newsletter-banner h3 {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter-banner p {
+      max-width: 650px;
+      margin: 0 auto 1.6rem;
+      color: var(--text-body);
+      font-size: 1rem;
+    }
+
+    .newsletter-form-wide {
+      display: flex;
+      max-width: 580px;
+      margin: 0 auto;
+      gap: 0.6rem;
+    }
+
+    .newsletter-form-wide input {
+      flex: 1;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-full);
+      background: rgba(14, 18, 27, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-form-wide input:focus { border-color: var(--accent-cyan); }
+
+    .btn-gradient {
+      background: var(--gradient-brand);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+      white-space: nowrap;
+    }
+
+    /* PÁGINA COMPLETA DA NOTÍCIA (EDITORIAL) */
+    .article-page-container {
+      max-width: 1080px;
+      margin: 2rem auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 3.2rem;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-title);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 1.8rem;
+      cursor: pointer;
+    }
+
+    .btn-back-home:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .article-breadcrumbs {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .article-breadcrumbs a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .article-page-headline {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--text-title);
+      margin-bottom: 1.4rem;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.6rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .article-author-card {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .article-author-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .article-social-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .article-hero-image-wrapper {
+      width: 100%;
+      height: 460px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 2.2rem;
+      background: #0f172a;
+    }
+
+    .article-hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .article-audio-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .article-prose {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+
+    .article-prose p {
+      margin-bottom: 1.6rem;
+    }
+
+    .article-quote-callout {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.05);
+      padding: 1.4rem 1.8rem;
+      margin: 2.2rem 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-title);
+    }
+
+    /* Comentários */
+    .comments-section {
+      margin-top: 3.5rem;
+      padding-top: 2.2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .comments-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-title);
+      margin-bottom: 1.3rem;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .comment-form textarea {
+      width: 100%;
+      height: 95px;
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-title);
+      font-size: 0.92rem;
+      outline: none;
+      resize: vertical;
+    }
+
+    .comment-form textarea:focus { border-color: var(--accent-cyan); }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .comment-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      padding: 1.1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .comment-author-name {
+      font-weight: 700;
+      color: var(--text-title);
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      z-index: 300;
+      max-width: 90vw;
+    }
+
+    .toast-item {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent-cyan);
+      padding: 0.75rem 1.3rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Footer */
+    footer.main-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0 2rem;
+      margin-top: 4.5rem;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      color: var(--text-title);
+      font-size: 1.05rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .footer-col a:hover { color: var(--accent-cyan); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* ======================================================== */
+    /* RESPONSIVIDADE COMPLETA MOBILE (ELIMINA ESPAÇO VAGO)    */
+    /* ======================================================== */
+    @media (max-width: 768px) {
+      .container-expansive {
+        width: 100% !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+
+      /* Ticker compacto */
+      .top-ticker {
+        font-size: 0.74rem;
+        padding: 0.45rem 0;
+      }
+      .ticker-stocks {
+        display: none !important; /* Remove stocks no mobile para zerar largura excessiva */
+      }
+      .ticker-left {
+        width: 100%;
+        max-width: 100%;
+      }
+      .ticker-headline {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: calc(100vw - 110px);
+      }
+
+      /* Header mobile */
+      header.main-header {
+        top: 31px;
+      }
+      .nav-wrapper {
+        flex-wrap: wrap;
+        padding: 0.6rem 0;
+        gap: 0.6rem;
+      }
+      .brand-logo {
+        font-size: 1.35rem;
+      }
+      .search-box {
+        order: 3;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .search-box input {
+        font-size: 0.85rem;
+        padding: 0.55rem 1rem 0.55rem 2.4rem;
+      }
+
+      /* Bento e Grid no Mobile */
+      .hero-bento {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem;
+        margin: 1.2rem auto;
+      }
+      .main-bento-card .card-media {
+        height: 220px !important;
+      }
+      .main-bento-card .card-headline {
+        font-size: 1.4rem !important;
+      }
+      .secondary-bento-card .card-media {
+        height: 180px !important;
+      }
+      .secondary-bento-card .card-headline {
+        font-size: 1.15rem !important;
+      }
+      .card-content-box {
+        padding: 1.1rem !important;
+      }
+
+      .layout-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem;
+        margin: 1.5rem auto;
+      }
+      .articles-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem;
+      }
+      .article-card .card-media {
+        height: 180px !important;
+      }
+
+      /* Newsletter no mobile */
+      .newsletter-banner {
+        padding: 2rem 1.2rem;
+        margin: 2.5rem auto;
+      }
+      .newsletter-banner h3 {
+        font-size: 1.6rem;
+      }
+      .newsletter-form-wide {
+        flex-direction: column;
+        width: 100%;
+      }
+      .newsletter-form-wide input, .newsletter-form-wide button {
+        width: 100%;
+      }
+
+      /* Página do artigo no mobile */
+      .article-page-container {
+        padding: 1.5rem 1rem !important;
+        margin: 1rem auto !important;
+        border-radius: var(--radius-md) !important;
+        width: 100% !important;
+      }
+      .article-page-headline {
+        font-size: 1.8rem !important;
+        line-height: 1.2;
+      }
+      .article-hero-image-wrapper {
+        height: 220px !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .article-prose {
+        font-size: 1.05rem !important;
+        line-height: 1.7;
+      }
+      .article-audio-box {
+        padding: 0.9rem;
+      }
+
+      /* Footer no mobile */
+      .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem;
+      }
+    }
+  
+    /* Chat Widget Styles */
+    .chat-widget-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .chat-widget-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.6);
+    }
+    .chat-box {
+      position: fixed;
+      bottom: 95px;
+      right: 24px;
+      width: 360px;
+      max-width: calc(100vw - 48px);
+      height: 480px;
+      max-height: calc(100vh - 120px);
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      font-family: inherit;
+    }
+    .chat-box.open {
+      display: flex;
+    }
+    .chat-header {
+      background: #1f2937;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #374151;
+    }
+    .chat-header-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-header-title span.status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .chat-close-btn {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .chat-close-btn:hover { color: #fff; }
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .chat-msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.45;
+    }
+    .chat-msg.bot {
+      background: #1f2937;
+      color: #e5e7eb;
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    .chat-msg.user {
+      background: #10b981;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .chat-input-area {
+      padding: 12px;
+      background: #1f2937;
+      border-top: 1px solid #374151;
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: #10b981; }
+    .chat-send-btn {
+      background: #10b981;
+      border: none;
+      color: #fff;
+      padding: 0 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chat-send-btn:hover { background: #059669; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Ticker Bar (Plantão Interativo) -->
+  <div class="top-ticker">
+    <div class="container-expansive ticker-flex">
+      <div class="ticker-left" onclick="navigateToArticle('art-0')">
+        <span class="ticker-badge">🔴 Plantão</span>
+          <span class="ticker-headline">TARIFAÇO DOS EUA: Washington mira Embraer e agronegócio; Brasil reage e classifica ameaça como inaceitável</span>
+      </div>
+      <div class="ticker-stocks">
+        <span>NVDA <span class="stock-up">+3.42% ▲</span></span>
+        <span>AAPL <span class="stock-up">+1.18% ▲</span></span>
+        <span>MSFT <span class="stock-up">+2.05% ▲</span></span>
+        <span>GOOGL <span class="stock-down">-0.45% ▼</span></span>
+        <span>TSLA <span class="stock-up">+4.10% ▲</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Principal -->
+  <header class="main-header">
+    <div class="container-expansive nav-wrapper">
+      <div class="brand-logo" onclick="navigateToHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" style="width: 28px; height: 28px;">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        TechPulse<span>PRO</span>
+      </div>
+
+      <div class="search-box">
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="globalSearchInput" placeholder="Pesquisar notícias, blog, IA, chips...">
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-action" id="btnFavoritesTab" onclick="toggleFavoritesFilter()">
+          ⭐ <span class="favorites-counter" id="favCount">0</span>
+        </button>
+        <button class="btn-action" id="btnThemeToggle" onclick="toggleTheme()">
+          <span id="themeEmoji">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 1: HOME (FEED PRINCIPAL E BENTO GRID)                -->
+  <!-- ======================================================== -->
+  <div id="homeView">
+    
+    <!-- Barra de Categorias com Aba Exclusiva do Blog -->
+    <nav class="category-bar">
+      <div class="container-expansive">
+        <div class="category-list" id="categoryTabs">
+          <button class="cat-pill active" onclick="filterByCat('all')">⚡ Todas</button>
+          <button class="cat-pill cat-pill-blog" onclick="filterByCat('blog')">✍️ Do Meu Blog</button>
+          <button class="cat-pill" onclick="filterByCat('ia')">🧠 Inteligência Artificial</button>
+          <button class="cat-pill" onclick="filterByCat('hardware')">⚡ Hardware</button>
+          <button class="cat-pill" onclick="filterByCat('seguranca')">🛡️ Cibersegurança</button>
+          <button class="cat-pill" onclick="filterByCat('cloud')">☁️ Cloud & Dev</button>
+          <button class="cat-pill" onclick="filterByCat('startups')">🚀 Startups</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Home -->
+    <main class="container-expansive">
+      
+      <!-- Hero Section em Bento Grid -->
+      <section class="hero-bento" id="heroSection">
+        
+        <!-- Cartão Principal Hero -->
+        <article class="card-clickable main-bento-card" onclick="navigateToArticle('art-1')">
+          <div class="card-media">
+            <img 
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" 
+              alt="Processador e semicondutores" 
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80';"
+            >
+            <div class="media-overlay"></div>
+          </div>
+          <div class="card-content-box">
+            <div class="tag-row">
+              <span class="tag-badge tag-hardware">Hardware & Chips</span>
+              <span class="read-time">⏱️ 8 min de leitura</span>
+            </div>
+            <h1 class="card-headline">Nova Litografia de 1nm: A Revolução Térmica que Multiplica o Desempenho de Supercomputadores</h1>
+            <p class="card-snippet">Com empilhamento 3D GAAFET e novos substratos de silício-carbono, os novos módulos prometem eliminar os gargalos de calor em data centers de treinamento de inteligência artificial.</p>
+            <div class="card-footer-meta">
+              <div class="author-info">
+                <div class="author-avatar">LR</div>
+                <span>Por <strong>Lucas Rocha</strong> • Há 1 hora</span>
+              </div>
+              <button class="btn-bookmark-action" onclick="toggleFavorite('art-1', event)">⭐ Salvar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cartões Secundários Bento -->
+        <div class="secondary-bento-grid">
+          
+          <!-- Destaque do Blog na Grade -->
+          <!-- Destaque do Blog na Grade -->
+          <article class="card-clickable secondary-bento-card" onclick="navigateToArticle('art-blog-1')">
+            <div class="card-media">
+              <img 
+                src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" 
+                alt="Aeronaves comerciais e tensões econômicas internacionais" 
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';"
+              >
+              <div class="media-overlay"></div>
+            </div>
+            <div class="card-content-box">
+              <div class="tag-row">
+                <span class="tag-badge tag-blog">✍️ Radar Notícias 24h</span>
+                <span class="read-time">⏱️ 4 min</span>
+              </div>
+              <h3 class="card-headline">Tarifaço dos EUA Atinge Embraer e Agronegócio Brasileiro</h3>
+              <div class="card-footer-meta">
+                <span>Por <strong>Radar Notícias 24h</strong></span>
+                <button class="btn-bookmark-action" onclick="toggleFavorite('art-blog-1', event)">⭐ Salvar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-clickable secondary-bento-card" onclick="navigateToArticle('art-2')">
+            <div class="card-media">
+              <img 
+                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" 
+                alt="Inteligência artificial e redes neurais" 
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80';"
+              >
+              <div class="media-overlay"></div>
+            </div>
+            <div class="card-content-box">
+              <div class="tag-row">
+                <span class="tag-badge tag-ai">Inteligência Artificial</span>
+                <span class="read-time">⏱️ 6 min</span>
+              </div>
+              <h3 class="card-headline">Agentes de Código Autônomos assumem manutenção e refatoração em grandes corporações</h3>
+              <div class="card-footer-meta">
+                <span>Por <strong>Mariana Dias</strong></span>
+                <button class="btn-bookmark-action" onclick="toggleFavorite('art-2', event)">⭐ Salvar</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Layout Dividido: Feed + Sidebar -->
+      <div class="layout-grid">
+        
+        <!-- Coluna de Notícias -->
+        <section class="feed-column">
+          <div class="feed-section-header">
+            <h2>📰 Feed Geral & Publicações</h2>
+            <span id="activeFilterLabel" style="font-size: 0.9rem; color: var(--accent-cyan); font-weight: 700;">Exibindo todas as matérias</span>
+          </div>
+
+          <div class="articles-grid" id="newsGrid">
+            
+            <!-- Artigos do Blog do Usuário (Notícias 100% Atualizadas) -->
+            <article class="article-card" data-id="art-blog-1" data-category="blog" onclick="navigateToArticle('art-blog-1')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" 
+                  alt="Tarifaço dos EUA e Embraer" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-blog">✍️ Radar Notícias 24h</span>
+                  <span class="read-time">⏱️ 4 min</span>
+                </div>
+                <h3 class="card-headline">TARIFAÇO DOS EUA CONTRA O BRASIL: Taxação de 10% sobre Embraer e Açúcar Faz Ações Despencarem</h3>
+                <p class="card-snippet">Proposta de Washington atinge acordos bilaterais históricos e pressiona o mercado; governo brasileiro e autoridades classificam retaliação como inaceitável.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Radar Notícias 24h</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-blog-1', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-blog-2" data-category="blog" onclick="navigateToArticle('art-blog-2')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" 
+                  alt="Polícia Federal e apreensão de criptomoedas" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-blog">✍️ Radar Notícias 24h</span>
+                  <span class="read-time">⏱️ 5 min</span>
+                </div>
+                <h3 class="card-headline">MEGAOPERAÇÃO DA PF BLOQUEIA R$ 4,3 BILHÕES: Ações Miram Lavagem com Criptoativos e Bets</h3>
+                <p class="card-snippet">Três operações simultâneas expediram mandados de prisão preventiva e sequestro de patrimônio bilionário ligado a fraudes financeiras e plataformas digitais.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Radar Notícias 24h</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-blog-2', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-blog-3" data-category="blog" onclick="navigateToArticle('art-blog-3')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" 
+                  alt="Congresso Nacional e Ajuste Fiscal" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-blog">✍️ Radar Notícias 24h</span>
+                  <span class="read-time">⏱️ 5 min</span>
+                </div>
+                <h3 class="card-headline">CÂMARA APROVA PACOTE DE AJUSTE FISCAL DE R$ 56 BILHÕES: Entenda o Que Muda nos Gastos Públicos</h3>
+                <p class="card-snippet">Votação expressiva aprovou pacote de contenção de gastos públicos e novos limites orçamentários, provocando queda imediata na cotação do dólar.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Radar Notícias 24h</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-blog-3', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Notícias de Tecnologia Gerais -->
+            <article class="article-card" data-id="art-3" data-category="seguranca" onclick="navigateToArticle('art-3')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" 
+                  alt="Cibersegurança" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-sec">Cibersegurança</span>
+                  <span class="read-time">⏱️ 5 min</span>
+                </div>
+                <h3 class="card-headline">Protocolos Pós-Quânticos são ativados globalmente nos principais navegadores</h3>
+                <p class="card-snippet">Adoção de criptografia de reticulados blinda a web contra ataques futuros de computadores quânticos.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Carlos Prado</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-3', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-4" data-category="cloud" onclick="navigateToArticle('art-4')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" 
+                  alt="Nuvem e computação" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-dev">Cloud & Dev</span>
+                  <span class="read-time">⏱️ 7 min</span>
+                </div>
+                <h3 class="card-headline">WebAssembly e Serverless no Edge: O Fim dos Servidores Tradicionais?</h3>
+                <p class="card-snippet">Aplicações corporativas migram funções de alta latência para nós de borda ultrarrápidos distribuídos globalmente.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Renata Faria</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-4', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-5" data-category="ia" onclick="navigateToArticle('art-5')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" 
+                  alt="Código e inteligência artificial" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-ai">Inteligência Artificial</span>
+                  <span class="read-time">⏱️ 4 min</span>
+                </div>
+                <h3 class="card-headline">Modelos de Linguagem On-Device chegam aos relógios e óculos inteligentes</h3>
+                <p class="card-snippet">A quantização extrema de pesos permite que modelos de 3 bilhões de parâmetros rodem sem conexão com a internet.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Felipe Souza</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-5', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-6" data-category="hardware" onclick="navigateToArticle('art-6')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80" 
+                  alt="Computação quântica" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-hardware">Hardware</span>
+                  <span class="read-time">⏱️ 9 min</span>
+                </div>
+                <h3 class="card-headline">Computadores Quânticos com Correção de Erros Atingem Estabilidade de 10.000 Qubits</h3>
+                <p class="card-snippet">Avanço em armadilhas de íons permite resolver simulações de biologia molecular que levariam séculos em supercomputadores.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Lucas Rocha</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-6', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-7" data-category="startups" onclick="navigateToArticle('art-7')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" 
+                  alt="Inovação e startups" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-dev">Startups</span>
+                  <span class="read-time">⏱️ 5 min</span>
+                </div>
+                <h3 class="card-headline">Investimentos em Startups de IA Física e Robótica Humanóide Batem Recorde em 2026</h3>
+                <p class="card-snippet">Rodadas de financiamento superam a marca de 15 bilhões de dólares com foco na automação de fábricas inteligentes.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Beatriz Martins</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-7', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-8" data-category="seguranca" onclick="navigateToArticle('art-8')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80" 
+                  alt="Segurança e código" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-sec">Cibersegurança</span>
+                  <span class="read-time">⏱️ 6 min</span>
+                </div>
+                <h3 class="card-headline">Ataques a Pipelines de Software Supply Chain caem 35% com Assinatura Criptográfica</h3>
+                <p class="card-snippet">Adoção maciça do padrão Sigstore e proveniência SLSA blinda pacotes open-source contra injeção maliciosa de código.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Carlos Prado</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-8', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-card" data-id="art-9" data-category="hardware" onclick="navigateToArticle('art-9')">
+              <div class="card-media">
+                <img 
+                  src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" 
+                  alt="Notebook e processador ARM" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80';"
+                >
+              </div>
+              <div class="card-content-box">
+                <div class="tag-row">
+                  <span class="tag-badge tag-hardware">Hardware</span>
+                  <span class="read-time">⏱️ 8 min</span>
+                </div>
+                <h3 class="card-headline">Novos Chips com Arquitetura ARM para Estações de Trabalho Entregam 35 Horas de Bateria</h3>
+                <p class="card-snippet">Benchmarks independentes confirmam que a eficiência de silício customizado já ultrapassa as arquiteturas x86 legadas.</p>
+                <div class="card-footer-meta">
+                  <span>Por <strong>Lucas Rocha</strong></span>
+                  <button class="btn-bookmark-action" onclick="toggleFavorite('art-9', event)">⭐ Salvar</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar-column">
+          
+          <div class="sidebar-widget">
+            <h3 class="widget-title">🔥 Mais Lidas da Semana</h3>
+            <div class="trending-list">
+              <div class="trending-item" onclick="navigateToArticle('art-blog-1')">
+                <div class="trending-num">01</div>
+                <div class="trending-content">
+                  <h4>Estratégias de Renda Extra com IA e Automação Digital em 2026</h4>
+                  <span>Meu Blog • 156k leituras</span>
+                </div>
+              </div>
+              <div class="trending-item" onclick="navigateToArticle('art-1')">
+                <div class="trending-num">02</div>
+                <div class="trending-content">
+                  <h4>Revolução Térmica da Litografia de 1nm em Supercomputadores</h4>
+                  <span>Hardware • 142k leituras</span>
+                </div>
+              </div>
+              <div class="trending-item" onclick="navigateToArticle('art-2')">
+                <div class="trending-num">03</div>
+                <div class="trending-content">
+                  <h4>Agentes Autônomos de Código em Ambientes de Produção</h4>
+                  <span>Inteligência Artificial • 98k leituras</span>
+                </div>
+              </div>
+              <div class="trending-item" onclick="navigateToArticle('art-blog-2')">
+                <div class="trending-num">04</div>
+                <div class="trending-content">
+                  <h4>Micro-SaaS e Ativos Digitais Lucrativos</h4>
+                  <span>Meu Blog • 89k leituras</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 class="widget-title">📊 Enquete da Semana</h3>
+            <p style="font-size: 0.92rem; margin-bottom: 1rem; color: var(--text-body);">Qual tecnologia você considera mais transformadora para os próximos 3 anos?</p>
+            
+            <div class="poll-option" onclick="votePoll(0)">
+              <div class="poll-progress" id="pollBar0"></div>
+              <div class="poll-flex">
+                <span>Agentes de IA Autônomos</span>
+                <span id="pollPct0">54%</span>
+              </div>
+            </div>
+
+            <div class="poll-option" onclick="votePoll(1)">
+              <div class="poll-progress" id="pollBar1"></div>
+              <div class="poll-flex">
+                <span>Computação Quântica Comercial</span>
+                <span id="pollPct1">23%</span>
+              </div>
+            </div>
+
+            <div class="poll-option" onclick="votePoll(2)">
+              <div class="poll-progress" id="pollBar2"></div>
+              <div class="poll-flex">
+                <span>Robôs Humanóides Inteligentes</span>
+                <span id="pollPct2">15%</span>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Newsletter Banner -->
+      <section class="newsletter-banner">
+        <h3>Receba as Inovações que Moldam o Amanhã</h3>
+        <p>Junte-se a mais de 180.000 engenheiros, fundadores e leitores que recebem nossas análises diárias sem ruído.</p>
+        <form class="newsletter-form-wide" onsubmit="handleNewsletter(event)">
+          <input type="email" id="newsletterEmail" placeholder="Digite seu e-mail" required>
+          <button type="submit" class="btn-gradient">Assinar Gratuitamente</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 2: PÁGINA COMPLETA DA NOTÍCIA (EDITORIAL ARTICLE VIEW) -->
+  <!-- ======================================================== -->
+  <div id="articlePageView">
+    <main class="container-expansive">
+      <div class="article-page-container">
+        
+        <button class="btn-back-home" onclick="navigateToHome()">
+          ← Voltar para Notícias
+        </button>
+
+        <div class="article-breadcrumbs">
+          <a onclick="navigateToHome()">Início</a> &gt; <span id="articlePageCatLabel">Tecnologia</span> &gt; <span id="articlePageBreadcrumbTitle">Notícia</span>
+        </div>
+
+        <span class="tag-badge tag-ai" id="articlePageBadge" style="margin-bottom: 1.2rem; display: inline-block;">Tecnologia</span>
+
+        <h1 class="article-page-headline" id="articlePageHeadline">Título Completo da Notícia</h1>
+
+        <div class="article-meta-bar">
+          <div class="article-author-card">
+            <div class="article-author-photo" id="articlePageAuthorAvatar">TP</div>
+            <div>
+              <div style="font-weight: 700; color: var(--text-title);" id="articlePageAuthorName">Por Redação TechPulse</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);" id="articlePageMeta">Publicado hoje • 8 min de leitura</div>
+            </div>
+          </div>
+          <div class="article-social-actions">
+            <button class="btn-action" id="btnPageBookmark" onclick="toggleCurrentPageFavorite()">⭐ Salvar Notícia</button>
+            <button class="btn-action" onclick="copyCurrentPageLink()">🔗 Copiar Link</button>
+          </div>
+        </div>
+
+        <!-- Player de Áudio com IA -->
+        <div class="article-audio-box">
+          <button class="btn-action" style="border-radius: 50%; width: 44px; height: 44px; padding: 0; justify-content: center;" onclick="toggleAudioPreview()">
+            <span id="audioPlayIcon" style="font-size: 1.1rem;">▶️</span>
+          </button>
+          <div style="flex: 1;">
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-title);">Ouvir matéria narrada por Voz Neural de IA</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">Síntese de voz em português de alta fidelidade • 3 min 15s</div>
+          </div>
+          <span style="font-size: 0.88rem; font-family: var(--font-display); font-weight: 700; color: var(--accent-cyan);">03:15</span>
+        </div>
+
+        <!-- Imagem de Capa em Alta Resolução -->
+        <div class="article-hero-image-wrapper">
+          <img id="articlePageHeroImg" src="" alt="Capa da Matéria" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80';">
+        </div>
+
+        <!-- Corpo Editorial da Notícia -->
+        <div class="article-prose" id="articlePageContent">
+          <!-- Parágrafos inseridos dinamicamente -->
+        </div>
+
+        <!-- Seção de Comentários Interativos -->
+        <section class="comments-section">
+          <h3 class="comments-title">💬 Comentários (<span id="commentsCount">2</span>)</h3>
+          
+          <form class="comment-form" onsubmit="handleAddComment(event)">
+            <textarea id="commentInput" placeholder="Deixe seu comentário sobre a matéria..." required></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn-gradient" style="padding: 0.65rem 1.6rem; font-size: 0.92rem;">Publicar Comentário</button>
+            </div>
+          </form>
+
+          <div class="comment-list" id="commentList">
+            <div class="comment-item">
+              <div class="comment-author-name">Alexandre Moura • Engenheiro de Sistemas Sênior</div>
+              <div class="comment-text">Excelente cobertura. Acompanho a evolução dessa arquitetura e o conteúdo está muito aprofundado!</div>
+            </div>
+            <div class="comment-item">
+              <div class="comment-author-name">Juliana Silveira • Arquiteta Cloud</div>
+              <div class="comment-text">Muito relevante e direto ao ponto. Parabéns pelo design e pela facilidade de leitura no celular.</div>
+            </div>
+          </div>
+        </section>
+
+        <div style="margin-top: 3rem; text-align: center;">
+          <button class="btn-back-home" onclick="navigateToHome()">
+            ← Voltar para Notícias
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container-expansive">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" onclick="navigateToHome()" style="margin-bottom: 1rem;">
+            TechPulse<span>PRO</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 380px;">
+            O portal de referência para quem constrói o futuro: tecnologia de ponta, computação quântica, inteligência artificial e os bastidores do blog.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Editorias</h4>
+          <ul>
+            <li><a onclick="filterByCat('blog'); navigateToHome();">✍️ Do Meu Blog</a></li>
+            <li><a onclick="filterByCat('ia'); navigateToHome();">Inteligência Artificial</a></li>
+            <li><a onclick="filterByCat('hardware'); navigateToHome();">Hardware & Chips</a></li>
+            <li><a onclick="filterByCat('seguranca'); navigateToHome();">Cibersegurança</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Recursos</h4>
+          <ul>
+            <li><a onclick="showToast('Cotações atualizadas em tempo real')">Tech Stocks Live</a></li>
+            <li><a onclick="document.getElementById('newsletterEmail')?.focus()">Newsletter Diária</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Transparência</h4>
+          <ul>
+            <li><a onclick="showToast('Diretrizes editoriais 100% transparentes')">Política Editorial</a></li>
+            <li><a onclick="showToast('Em conformidade com a LGPD')">Privacidade & LGPD</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 TechPulse Pro. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT: BANCO DE DADOS & LÓGICA DE NAVEGAÇÃO SPA    -->
+  <!-- ======================================================== -->
+  <script>
+    const articlesDatabase = {
+      "art-blog-1": {
+        title: "TARIFAÇO DOS EUA CONTRA O BRASIL: Taxação de 10% sobre Embraer e Açúcar Faz Ações Despencarem",
+        category: "blog",
+        categoryName: "Radar Notícias 24h",
+        author: "Radar Notícias 24h",
+        readTime: "4 min de leitura",
+        img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
+        paragraphs: [
+          "O Escritório de Representação de Comércio dos Estados Unidos (USTR) propôs formalmente a revogação de isenções tarifárias e a imposição de tarifa de 10% sobre aeronaves civis produzidas pela Embraer, além de novas barreiras sobre as exportações de açúcar brasileiro.",
+          "A medida pegou os investidores de surpresa e fez as ações da Embraer (EMBJ3) despencarem na B3. A justificativa de Washington cita a falta de reciprocidade em temas regulatórios digitais, como normas de meios de pagamento e o Pix.",
+          "Autoridades do governo brasileiro e entidades do agronegócio reagiram com firmeza, classificando as ameaças como arbitrárias e incompatíveis com os acordos comerciais internacionais firmados na OMC.",
+          "O caso já tem audiência pública agendada e mobiliza os ministérios da Fazenda e de Relações Exteriores para conter prejuízos bilionários à balança comercial."
+        ]
+      },
+      "art-blog-2": {
+        title: "MEGAOPERAÇÃO DA PF BLOQUEIA R$ 4,3 BILHÕES: Ações Miram Lavagem com Criptoativos e Bets",
+        category: "blog",
+        categoryName: "Radar Notícias 24h",
+        author: "Radar Notícias 24h",
+        readTime: "5 min de leitura",
+        img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+        paragraphs: [
+          "Uma megaoperação deflagrada pela Polícia Federal e pela Justiça Federal determinou o bloqueio e sequestro de mais de R$ 4,3 bilhões em patrimônio de organizações criminosas especializadas em lavagem de dinheiro.",
+          "As investigações revelaram esquemas complexos de ocultação de patrimônio utilizando carteiras descentralizadas de criptoativos, plataformas não regulamentadas de apostas online (bets) e alvos com grande projeção pública no setor de entretenimento.",
+          "Foram apreendidos veículos de altíssimo luxo, embarcações e imóveis de alto padrão, além de ordens judiciais de quebra de sigilo e encerramento de contas bancárias de fachada.",
+          "A PF reforçou que a integração com agências de inteligência internacionais foi decisiva para rastrear movimentações transfronteiriças de capitais."
+        ]
+      },
+      "art-blog-3": {
+        title: "CÂMARA APROVA PACOTE DE AJUSTE FISCAL DE R$ 56 BILHÕES: Entenda o Que Muda nos Gastos Públicos",
+        category: "blog",
+        categoryName: "Radar Notícias 24h",
+        author: "Radar Notícias 24h",
+        readTime: "5 min de leitura",
+        img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+        paragraphs: [
+          "A Câmara dos Deputados concluiu a votação do Projeto de Lei Complementar que estabelece o novo pacote de ajuste fiscal, com meta de contenção de despesas na ordem de R$ 56 bilhões para o ciclo orçamentário de 2027.",
+          "O texto aprovado consolida novos gatilhos para despesas correntes, revisões de benefícios e regras mais rígidas para o cumprimento do arcabouço fiscal pela União.",
+          "A reação do mercado financeiro foi imediata, registrando alívio no mercado futuro de juros e queda na cotação do dólar para a faixa de R$ 5,75.",
+          "A matéria segue agora para apreciação no Senado Federal e posterior sanção presidencial."
+        ]
+      },
+      "art-0": {
+        title: "OpenAI e Google anunciam marco histórico em agentes autônomos com raciocínio multimodal",
+        category: "ia",
+        categoryName: "Inteligência Artificial",
+        author: "Redação TechPulse",
+        readTime: "7 min de leitura",
+        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        paragraphs: [
+          "Novos modelos de fundação multimodal foram apresentados com capacidade de raciocínio lógico em cadeia integrado diretamente a fluxos de áudio, visão e execução de código em tempo real.",
+          "A nova arquitetura opera de maneira contínua, percebendo o ambiente através de câmeras de alta definição e sensores, processando variáveis contextuais em paralelo sem a latência tradicional de modelos legados.",
+          "Em demonstrações corporativas, os agentes foram capazes de depurar problemas de infraestrutura em nuvem, coordenar testes de segurança e automatizar fluxos complexos."
+        ]
+      },
+      "art-1": {
+        title: "Nova Litografia de 1nm: A Revolução Térmica que Multiplica o Desempenho de Supercomputadores",
+        category: "hardware",
+        categoryName: "Hardware & Chips",
+        author: "Lucas Rocha",
+        readTime: "8 min de leitura",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+        paragraphs: [
+          "A corrida pelo domínio dos semicondutores atingiu um novo ápice com a validação prática da litografia em escala de 1 nanômetro (1nm), operando em frequências superiores a 6 GHz com 40% menos consumo térmico.",
+          "O empilhamento vertical GAAFET com canais de grafeno praticamente elimina a corrente de fuga quântica.",
+          "Para data centers de IA em larga escala, isso viabiliza resfriamento passivo e economia de bilhões de dólares."
+        ]
+      },
+      "art-2": {
+        title: "Agentes de Código Autônomos assumem manutenção e refatoração em grandes corporações",
+        category: "ia",
+        categoryName: "Inteligência Artificial",
+        author: "Mariana Dias",
+        readTime: "6 min de leitura",
+        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "O desenvolvimento de software entrou em uma nova era com frotas de agentes autônomos integrados a pipelines de CI/CD que identificam vulnerabilidades e abrem pull requests com testes unitários aprovados.",
+          "Corporações já relatam que 60% dos bugs rotineiros de migração de versões são resolvidos sem intervenção manual de digitação de código."
+        ]
+      },
+      "art-3": {
+        title: "Protocolos Pós-Quânticos são ativados globalmente nos principais navegadores",
+        category: "seguranca",
+        categoryName: "Cibersegurança",
+        author: "Carlos Prado",
+        readTime: "5 min de leitura",
+        img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Navegadores globais concluíram a transição padrão para criptografia baseada em reticulados no handshake do TLS 1.3, protegendo o tráfego da internet contra descriptografia futura por computadores quânticos."
+        ]
+      },
+      "art-4": {
+        title: "WebAssembly e Serverless no Edge: O Fim dos Servidores Tradicionais?",
+        category: "cloud",
+        categoryName: "Cloud & Dev",
+        author: "Renata Faria",
+        readTime: "7 min de leitura",
+        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "A união de WebAssembly (Wasm) com computação de borda reduz o tempo de inicialização de funções serverless para menos de 1 milissegundo, permitindo latência inferior a 10ms em escala mundial."
+        ]
+      },
+      "art-5": {
+        title: "Modelos de Linguagem On-Device chegam aos relógios e óculos inteligentes",
+        category: "ia",
+        categoryName: "Inteligência Artificial",
+        author: "Felipe Souza",
+        readTime: "4 min de leitura",
+        img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Quantizações extremas para 2.5 bits por parâmetro permitem que redes de 3 bilhões de parâmetros rodem diretamente em wearables com privacidade e autonomia total sem internet."
+        ]
+      },
+      "art-6": {
+        title: "Computadores Quânticos com Correção de Erros Atingem Estabilidade de 10.000 Qubits",
+        category: "hardware",
+        categoryName: "Hardware",
+        author: "Lucas Rocha",
+        readTime: "9 min de leitura",
+        img: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Atingida a barreira dos 10.000 qubits lógicos tolerantes a falhas, permitindo simulações de biologia molecular e design de materiais supercondutores em tempo real."
+        ]
+      },
+      "art-7": {
+        title: "Investimentos em Startups de IA Física e Robótica Humanóide Batem Recorde",
+        category: "startups",
+        categoryName: "Startups & Venture",
+        author: "Beatriz Martins",
+        readTime: "5 min de leitura",
+        img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Capital de risco aportou mais de 15 bilhões de dólares em robótica inteligente com modelos de visão-ação espacial para indústrias e automação logística."
+        ]
+      },
+      "art-8": {
+        title: "Ataques a Pipelines de Software Supply Chain caem 35% com Assinatura Criptográfica",
+        category: "seguranca",
+        categoryName: "Cibersegurança",
+        author: "Carlos Prado",
+        readTime: "6 min de leitura",
+        img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Padrões Sigstore e SLSA integrados obrigatoriamente a gerenciadores de pacotes blindaram o ecossistema open-source contra injeção maliciosa de código."
+        ]
+      },
+      "art-9": {
+        title: "Novos Chips com Arquitetura ARM para Estações de Trabalho Entregam 35 Horas de Bateria",
+        category: "hardware",
+        categoryName: "Hardware",
+        author: "Lucas Rocha",
+        readTime: "8 min de leitura",
+        img: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80",
+        paragraphs: [
+          "Processadores customizados com núcleos ARM e aceleradores neurais entregam 35 horas de autonomia sob carga intensa com operação completamente silenciosa."
+        ]
+      }
+    };
+
+    // Navegação SPA
+    let currentArticleId = null;
+    let favorites = JSON.parse(localStorage.getItem('techpulse_favs') || '[]');
+
+    function navigateToArticle(id) {
+      if (!articlesDatabase[id]) return;
+      currentArticleId = id;
+      window.location.hash = `artigo/${id}`;
+      renderArticlePage(id);
+    }
+
+    function navigateToHome() {
+      window.location.hash = '';
+      document.getElementById('homeView').style.display = 'block';
+      document.getElementById('articlePageView').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderArticlePage(id) {
+      const art = articlesDatabase[id];
+      if (!art) return;
+
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('articlePageView').style.display = 'block';
+
+      document.getElementById('articlePageHeadline').textContent = art.title;
+      document.getElementById('articlePageBreadcrumbTitle').textContent = art.title.substring(0, 30) + '...';
+      document.getElementById('articlePageCatLabel').textContent = art.categoryName;
+      
+      const badgeEl = document.getElementById('articlePageBadge');
+      badgeEl.textContent = art.categoryName;
+      badgeEl.className = 'tag-badge ' + (art.category === 'blog' ? 'tag-blog' : (art.category === 'ia' ? 'tag-ai' : (art.category === 'hardware' ? 'tag-hardware' : (art.category === 'seguranca' ? 'tag-sec' : 'tag-dev'))));
+
+      document.getElementById('articlePageAuthorName').textContent = `Por ${art.author}`;
+      document.getElementById('articlePageMeta').textContent = `Publicado hoje • ${art.readTime}`;
+      document.getElementById('articlePageHeroImg').src = art.img;
+
+      const proseEl = document.getElementById('articlePageContent');
+      let html = '';
+      art.paragraphs.forEach((p, idx) => {
+        html += `<p>${p}</p>`;
+        if (idx === 1) {
+          html += `<div class="article-quote-callout">"Construir em cima de soluções ágeis e automação digital é a maior alavanca de produtividade e retorno da década."</div>`;
+        }
+      });
+      proseEl.innerHTML = html;
+
+      const btnPageFav = document.getElementById('btnPageBookmark');
+      if (btnPageFav) {
+        const isFav = favorites.includes(id);
+        btnPageFav.textContent = isFav ? '⭐ Notícia Salva' : '⭐ Salvar Notícia';
+        btnPageFav.classList.toggle('bookmarked', isFav);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#artigo/')) {
+        const id = hash.replace('#artigo/', '');
+        if (articlesDatabase[id]) renderArticlePage(id);
+      } else {
+        navigateToHome();
+      }
+    });
+
+    // Favoritos
+    function updateFavoritesBadge() {
+      const countEl = document.getElementById('favCount');
+      if (countEl) countEl.textContent = favorites.length;
+
+      document.querySelectorAll('.btn-bookmark-action').forEach(btn => {
+        const parent = btn.closest('[data-id]') || btn.closest('.card-clickable');
+        let id = null;
+        if (parent) {
+          id = parent.getAttribute('data-id') || (parent.classList.contains('main-bento-card') ? 'art-1' : (parent.innerHTML.includes('art-blog-1') ? 'art-blog-1' : 'art-2'));
+        }
+        if (id && favorites.includes(id)) {
+          btn.classList.add('bookmarked');
+          btn.textContent = '⭐ Salvo';
+        } else {
+          btn.classList.remove('bookmarked');
+          btn.textContent = '⭐ Salvar';
+        }
+      });
+    }
+
+    function toggleFavorite(id, e) {
+      if (e) e.stopPropagation();
+      if (!id) return;
+
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+        showToast('Item removido dos favoritos.');
+      } else {
+        favorites.push(id);
+        showToast('⭐ Artigo salvo nos favoritos!');
+      }
+
+      localStorage.setItem('techpulse_favs', JSON.stringify(favorites));
+      
+    // Chat Widget Functions
+    function toggleChatBox() {
+      const box = document.getElementById('chatBox');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) {
+        document.getElementById('chatInput').focus();
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const msgs = document.getElementById('chatMessages');
+      const userDiv = document.createElement('div');
+      userDiv.className = 'chat-msg user';
+      userDiv.textContent = text;
+      msgs.appendChild(userDiv);
+      input.value = '';
+      msgs.scrollTop = msgs.scrollHeight;
+
+      // Smart Assistant Bot Response
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'chat-msg bot';
+        const q = text.toLowerCase();
+        let reply = "Essa é uma excelente pergunta sobre as notícias do dia! ";
+        
+        if (q.includes('tarifa') || q.includes('eua') || q.includes('embraer') || q.includes('açúcar') || q.includes('trump')) {
+          reply = "✈️ Sobre o Tarifaço dos EUA: O Escritório de Comércio dos EUA (USTR) propôs taxar em 10% os jatos civis da Embraer e sobretaxar o açúcar brasileiro alegando falta de reciprocidade em regulação digital (como o Pix). As ações da Embraer caíram mais de 8% e o governo brasileiro considerou a medida inaceitável.";
+        } else if (q.includes('pf') || q.includes('polícia') || q.includes('bilhões') || q.includes('cripto') || q.includes('bet')) {
+          reply = "🚨 Sobre a Megaoperação da PF: Três operações simultâneas expediram mandados e bloquearam R$ 4,3 bilhões em bens de luxo, imóveis e carteiras de criptomoedas ligadas a fraudes financeiras e plataformas de bets não autorizadas.";
+        } else if (q.includes('fiscal') || q.includes('câmara') || q.includes('56') || q.includes('gastos') || q.includes('dólar')) {
+          reply = "💰 Sobre o Ajuste Fiscal: A Câmara dos Deputados concluiu a votação do pacote fiscal de contenção de R$ 56 bilhões para 2027. O mercado financeiro reagiu de forma positiva com queda do dólar para cerca de R$ 5,75.";
+        } else if (q.includes('ia') || q.includes('inteligência') || q.includes('openai') || q.includes('google') || q.includes('agente')) {
+          reply = "🤖 Sobre Tecnologia & IA: Destacamos os novos agentes com raciocínio multimodal em tempo real e os chips de litografia 1nm com menor dissipação térmica.";
+        } else {
+          reply += "Você pode explorar as notícias completas navegando pelas categorias no topo ou clicando em qualquer matéria dos nossos blogs parceiros!";
+        }
+        
+        botDiv.textContent = reply;
+        msgs.appendChild(botDiv);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 500);
+    }
+
+    updateFavoritesBadge();
+
+      if (currentArticleId === id) {
+        const btnPageFav = document.getElementById('btnPageBookmark');
+        if (btnPageFav) {
+          btnPageFav.textContent = favorites.includes(id) ? '⭐ Notícia Salva' : '⭐ Salvar Notícia';
+          btnPageFav.classList.toggle('bookmarked', favorites.includes(id));
+        }
+      }
+    }
+
+    function toggleCurrentPageFavorite() {
+      if (currentArticleId) toggleFavorite(currentArticleId);
+    }
+
+    function copyCurrentPageLink() {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('🔗 Link copiado para a área de transferência!');
+    }
+
+    // Filtros por Categoria
+    let currentCategory = 'all';
+    let isFavsOnly = false;
+
+    function filterByCat(cat) {
+      currentCategory = cat;
+      isFavsOnly = false;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${cat}'`));
+      });
+      applyFilters();
+    }
+
+    function toggleFavoritesFilter() {
+      isFavsOnly = !isFavsOnly;
+      const btn = document.getElementById('btnFavoritesTab');
+      btn.style.borderColor = isFavsOnly ? 'var(--accent-cyan)' : 'var(--border-subtle)';
+      btn.style.background = isFavsOnly ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.05)';
+      applyFilters();
+      showToast(isFavsOnly ? `Visualizando ${favorites.length} artigo(s) salvo(s)` : 'Exibindo todas as matérias');
+    }
+
+    const searchInput = document.getElementById('globalSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => applyFilters());
+    }
+
+    function applyFilters() {
+      const query = (searchInput?.value || '').toLowerCase().trim();
+      const heroSection = document.getElementById('heroSection');
+      const activeFilterLabel = document.getElementById('activeFilterLabel');
+
+      if (isFavsOnly) {
+        if (activeFilterLabel) activeFilterLabel.textContent = `⭐ Artigos Salvos (${favorites.length})`;
+        if (heroSection) heroSection.style.display = 'none';
+      } else if (currentCategory === 'blog') {
+        if (activeFilterLabel) activeFilterLabel.textContent = '✍️ Exibindo Publicações do Meu Blog';
+        if (heroSection) heroSection.style.display = 'none';
+      } else if (currentCategory !== 'all') {
+        if (activeFilterLabel) activeFilterLabel.textContent = `Filtrado por: ${currentCategory.toUpperCase()}`;
+        if (heroSection) heroSection.style.display = 'none';
+      } else if (query) {
+        if (activeFilterLabel) activeFilterLabel.textContent = `Resultados para: "${query}"`;
+        if (heroSection) heroSection.style.display = 'none';
+      } else {
+        if (activeFilterLabel) activeFilterLabel.textContent = 'Exibindo todas as matérias';
+        if (heroSection) heroSection.style.display = 'grid';
+      }
+
+      document.querySelectorAll('.article-card').forEach(card => {
+        const id = card.getAttribute('data-id');
+        const cat = card.getAttribute('data-category');
+        const title = card.querySelector('.card-headline')?.textContent.toLowerCase() || '';
+        const snippet = card.querySelector('.card-snippet')?.textContent.toLowerCase() || '';
+
+        const matchCat = (currentCategory === 'all' || cat === currentCategory);
+        const matchSearch = (!query || title.includes(query) || snippet.includes(query));
+        const matchFav = (!isFavsOnly || favorites.includes(id));
+
+        if (matchCat && matchSearch && matchFav) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Áudio IA
+    let isPlayingAudio = false;
+    function toggleAudioPreview() {
+      const icon = document.getElementById('audioPlayIcon');
+      isPlayingAudio = !isPlayingAudio;
+      if (isPlayingAudio) {
+        if (icon) icon.textContent = '⏸️';
+        showToast('🔊 Reproduzindo síntese neural IA...');
+      } else {
+        if (icon) icon.textContent = '▶️';
+        showToast('Áudio pausado.');
+      }
+    }
+
+    // Tema
+    let isLight = false;
+    function toggleTheme() {
+      isLight = !isLight;
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      const emoji = document.getElementById('themeEmoji');
+      if (emoji) emoji.textContent = isLight ? '🌙' : '☀️';
+      showToast(isLight ? 'Modo Claro ativado' : 'Modo Escuro ativado');
+    }
+
+    // Enquete
+    let hasVoted = false;
+    function votePoll(idx) {
+      if (hasVoted) {
+        showToast('Você já registrou seu voto nesta enquete!');
+        return;
+      }
+      hasVoted = true;
+      document.getElementById('pollBar0').style.width = '54%';
+      document.getElementById('pollBar1').style.width = '23%';
+      document.getElementById('pollBar2').style.width = '15%';
+      showToast('✅ Voto computado com sucesso!');
+    }
+
+    // Newsletter
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      if (input && input.value) {
+        showToast(`🎉 Inscrição confirmada para ${input.value}!`);
+        input.value = '';
+      }
+    }
+
+    // Comentários
+    function handleAddComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('commentInput');
+      if (!input || !input.value.trim()) return;
+
+      const commentList = document.getElementById('commentList');
+      const newComment = document.createElement('div');
+      newComment.className = 'comment-item';
+      newComment.innerHTML = `
+        <div class="comment-author-name">Você (Leitor) • Agora mesmo</div>
+        <div class="comment-text">${input.value.trim()}</div>
+      `;
+      commentList.prepend(newComment);
+      input.value = '';
+
+      const countEl = document.getElementById('commentsCount');
+      if (countEl) countEl.textContent = parseInt(countEl.textContent || '2') + 1;
+      showToast('💬 Comentário publicado com sucesso!');
+    }
+
+    // Toasts
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast-item';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.4s';
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    // Inicialização
+    
+    // Chat Widget Functions
+    function toggleChatBox() {
+      const box = document.getElementById('chatBox');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) {
+        document.getElementById('chatInput').focus();
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const msgs = document.getElementById('chatMessages');
+      const userDiv = document.createElement('div');
+      userDiv.className = 'chat-msg user';
+      userDiv.textContent = text;
+      msgs.appendChild(userDiv);
+      input.value = '';
+      msgs.scrollTop = msgs.scrollHeight;
+
+      // Smart Assistant Bot Response
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'chat-msg bot';
+        const q = text.toLowerCase();
+        let reply = "Essa é uma excelente pergunta sobre as notícias do dia! ";
+        
+        if (q.includes('tarifa') || q.includes('eua') || q.includes('embraer') || q.includes('açúcar') || q.includes('trump')) {
+          reply = "✈️ Sobre o Tarifaço dos EUA: O Escritório de Comércio dos EUA (USTR) propôs taxar em 10% os jatos civis da Embraer e sobretaxar o açúcar brasileiro alegando falta de reciprocidade em regulação digital (como o Pix). As ações da Embraer caíram mais de 8% e o governo brasileiro considerou a medida inaceitável.";
+        } else if (q.includes('pf') || q.includes('polícia') || q.includes('bilhões') || q.includes('cripto') || q.includes('bet')) {
+          reply = "🚨 Sobre a Megaoperação da PF: Três operações simultâneas expediram mandados e bloquearam R$ 4,3 bilhões em bens de luxo, imóveis e carteiras de criptomoedas ligadas a fraudes financeiras e plataformas de bets não autorizadas.";
+        } else if (q.includes('fiscal') || q.includes('câmara') || q.includes('56') || q.includes('gastos') || q.includes('dólar')) {
+          reply = "💰 Sobre o Ajuste Fiscal: A Câmara dos Deputados concluiu a votação do pacote fiscal de contenção de R$ 56 bilhões para 2027. O mercado financeiro reagiu de forma positiva com queda do dólar para cerca de R$ 5,75.";
+        } else if (q.includes('ia') || q.includes('inteligência') || q.includes('openai') || q.includes('google') || q.includes('agente')) {
+          reply = "🤖 Sobre Tecnologia & IA: Destacamos os novos agentes com raciocínio multimodal em tempo real e os chips de litografia 1nm com menor dissipação térmica.";
+        } else {
+          reply += "Você pode explorar as notícias completas navegando pelas categorias no topo ou clicando em qualquer matéria dos nossos blogs parceiros!";
+        }
+        
+        botDiv.textContent = reply;
+        msgs.appendChild(botDiv);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 500);
+    }
+
+    updateFavoritesBadge();
+    if (window.location.hash.startsWith('#artigo/')) {
+      const id = window.location.hash.replace('#artigo/', '');
+      if (articlesDatabase[id]) renderArticlePage(id);
+    }
+  </script>
+
+  <!-- Widget Chat Interativo com IA -->
+  <div class="chat-widget-btn" id="chatWidgetBtn" onclick="toggleChatBox()" title="Conversar com o Assistente de Notícias">
+    💬
+  </div>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <span class="status-dot"></span> Radar & Tech AI Assistant
+      </div>
+      <button class="chat-close-btn" onclick="toggleChatBox()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        Olá! Sou o assistente de notícias do portal. Pergunte-me sobre o Tarifaço dos EUA na Embraer, a Operação Histórica da PF de R$ 4,3 bi ou o Pacote Fiscal de R$ 56 bi!
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Pergunte sobre as notícias..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+      <button class="chat-send-btn" onclick="sendChatMessage()">Enviar</button>
+    </div>
+  </div>
+
+</body>
+</html>
